@@ -8,14 +8,6 @@ export function dividirSeguro(
     return 0
   }
 
-  let resultado = 0;
-
-  
-
   const divisao = dividendo / divisor;
-
-  
-  resultado = divisao;
-
-  return resultado;
+  return divisao;
 }
