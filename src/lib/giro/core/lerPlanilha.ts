@@ -1,4 +1,4 @@
-import { findDateRegex } from "@/lib/utils";
+
 
 export function lerPlanilha(data: string | undefined) {
 
@@ -6,7 +6,7 @@ export function lerPlanilha(data: string | undefined) {
     return null;
   }
 
-  const matches = data.match(findDateRegex)
+  const matches = data.match(data)
 
   if (!matches || matches.length < 2) {
     return null;
