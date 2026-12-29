@@ -4,6 +4,7 @@ import { useState } from "react";
 
 import { ArquivosDoCanal } from "@/components/giro/ArquivosDoCanal";
 import { SeletorCanal } from "@/components/giro/SeletorCanal";
+import { Button } from "@/components/ui/button";
 import {
   Card,
   CardContent,
@@ -12,6 +13,7 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import type { Canal } from "@/lib/api/canais-mock";
+import { gerarGiro } from "@/lib/api/giroClient";
 
 interface GerarGiroProps {
   canais: Canal[];
@@ -20,6 +22,17 @@ interface GerarGiroProps {
 export function GerarGiro({ canais }: GerarGiroProps) {
   const [canalId, setCanalId] = useState<string | null>(null);
   const canal = canais.find((item) => item.id === canalId);
+
+  async function handleGerar(canal: Canal) {
+    try {
+      // TODO: enviar os arquivos anexados quando a tela tiver o upload.
+      const resultado = await gerarGiro(canal.id, {});
+      // TODO: trocar os console.log pela tela de resultado.
+      console.log("Giro gerado:", resultado);
+    } catch (erro) {
+      console.log("Erro ao gerar o giro:", erro);
+    }
+  }
 
   return (
     <Card className="w-full max-w-xl [--card-spacing:--spacing(6)]">
@@ -49,6 +62,11 @@ export function GerarGiro({ canais }: GerarGiroProps) {
             </p>
           )}
         </div>
+        {canal && (
+          <Button size="lg" onClick={() => handleGerar(canal)}>
+            Gerar giro
+          </Button>
+        )}
       </CardContent>
     </Card>
   );
