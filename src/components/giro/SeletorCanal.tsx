@@ -12,12 +12,14 @@ interface SeletorCanalProps {
   canais: Canal[];
   canalId: string | null;
   onCanalChange: (canalId: string | null) => void;
+  disabled?: boolean;
 }
 
 export function SeletorCanal({
   canais,
   canalId,
   onCanalChange,
+  disabled = false,
 }: SeletorCanalProps) {
   // Com "items", o campo fechado mostra o nome do canal em vez do id.
   const items = canais.map((canal) => ({ value: canal.id, label: canal.nome }));
@@ -27,7 +29,12 @@ export function SeletorCanal({
       <label htmlFor="canal" className="text-sm font-medium">
         Canal de venda
       </label>
-      <Select items={items} value={canalId} onValueChange={onCanalChange}>
+      <Select
+        items={items}
+        value={canalId}
+        onValueChange={onCanalChange}
+        disabled={disabled}
+      >
         <SelectTrigger id="canal" className="w-full">
           <SelectValue placeholder="Selecione um canal" />
         </SelectTrigger>

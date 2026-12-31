@@ -1,6 +1,6 @@
 // TEMPORÁRIO: simula o backend enquanto /api/giro não existe.
 // Para escolher a resposta, use ?mock= na URL da página:
-//   ?mock=sucesso | avisos (padrão) | erro422 | erro400 | erro500
+//   ?mock=sucesso | avisos (padrão) | muitos-avisos | erro422 | erro400 | erro500
 
 import type { Aviso, ErroGiro, ResultadoGiro } from "@/lib/api/tipos";
 
@@ -8,6 +8,12 @@ const ESPERA_MS = 1500;
 
 const AVISOS: Aviso[] = [7210, 7209, 7253, 6550].map((sku) => ({
   sku,
+  motivo: "Receita informada, mas sem unidades vendidas. Linha ignorada.",
+}));
+
+// Mais de 8 avisos e alguns sem SKU, para conferir a rolagem e o "Sem SKU".
+const MUITOS_AVISOS: Aviso[] = Array.from({ length: 12 }, (_, indice) => ({
+  sku: indice % 5 === 0 ? null : 7200 + indice,
   motivo: "Receita informada, mas sem unidades vendidas. Linha ignorada.",
 }));
 
@@ -32,6 +38,8 @@ export async function gerarGiroMock(dados: FormData): Promise<ResultadoGiro> {
   switch (cenario) {
     case "sucesso":
       return criarResultado([]);
+    case "muitos-avisos":
+      return criarResultado(MUITOS_AVISOS);
     case "erro422":
       throw {
         status: 422,
